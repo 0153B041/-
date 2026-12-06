@@ -15,6 +15,7 @@ In Greek mythology, the autumn constellations form an interconnected royal drama
 * **Cassiopeia (仙后座 — The Queen) & Cepheus (仙王座 — The King):** Queen Cassiopeia of Ethiopia boasted that she and her daughter were more beautiful than the sea nymphs (Nereids), angering the sea god Poseidon.
 * **Cetus (鯨魚座 — The Sea Monster) & Andromeda (仙女座 — The Princess):** Poseidon sent the sea monster Cetus to ravage the kingdom. To save her people, Princess Andromeda was chained to a coastal rock as a sacrifice.
 * **Perseus (英仙座 — The Hero) & Pegasus (飛馬座 — The Winged Horse):** Having just slain the Gorgon Medusa, the hero Perseus arrived on the winged horse Pegasus (whose stars form the famous **Autumn Square / 秋季四邊形**), turned Cetus to stone using Medusa's head, and rescued Andromeda.
+![Cassiopeia Family Star Map](images/cassiopeia_star_map.jpg)
 
 ---
 
