@@ -52,30 +52,39 @@ Viral social media posts claimed a rare "Seven-Planet Alignment (七星連珠)" 
 ### 1. Read a CSV file
 ```python
 cas = pd.read_csv("cassiopeia_family.csv")
-This reads the Cassiopeia family dataset from a CSV file and stores it in a pandas DataFrame named cas.
-2. Calculate summary statistics and angular span
+```
+This reads the Cassiopeia family dataset from a CSV file and stores it in a `pandas` DataFrame named `cas`.
+
+### 2. Calculate summary statistics and angular span
+```python
 mean_mag = round(cas["Magnitude"].mean(), 2)
 angular_span = (360 - 354) + 102
-cas["Magnitude"].mean() computes the average apparent magnitude of the family's brightest stars (2.17), while (360 - 354) + 102 calculates the true angular separation (108°) across the 0°/360° ecliptic boundary between Saturn and Mars.
-3. Make a scatter plot with inverted Y-axis
+```
+`cas["Magnitude"].mean()` computes the average apparent magnitude of the family's brightest stars (`2.17`), while `(360 - 354) + 102` calculates the true angular separation (`108°`) across the 0°/360° ecliptic boundary between Saturn and Mars.
+
+### 3. Make a scatter plot with inverted Y-axis
+```python
 plt.scatter(cas["Distance_ly"], cas["Magnitude"], s=95, color="navy")
 plt.gca().invert_yaxis()
+```
 This plots stellar distance on the x-axis against apparent magnitude on the y-axis, and inverts the y-axis so brighter stars (lower magnitude numbers) appear higher on the chart.
-How I Used GenAI
-I used GenAI to help structure my high school independent study notes into clean CSV datasets, troubleshoot why matplotlib displayed missing-glyph warnings for Chinese characters, and verify how to invert the y-axis for astronomical magnitude plots. I reviewed and ran every block of code myself to make sure I can explain its logic clearly.
 
-What I Learned
-I learned how to translate qualitative astronomical observations and classical mythology into structured CSV datasets, compute summary statistics in pandas, create clear visualizations in matplotlib, and organize a reproducible GitHub repository.
+---
 
-Notebook
-Open the Jupyter notebook
+## How I Used GenAI
+I used GenAI to help structure my high school independent study notes into clean CSV datasets, troubleshoot why `matplotlib` displayed missing-glyph warnings for Chinese characters, and verify how to invert the y-axis for astronomical magnitude plots. I reviewed and ran every block of code myself to make sure I can explain its logic clearly.
 
-My Colab Notebook
+## What I Learned
+I learned how to translate qualitative astronomical observations and classical mythology into structured CSV datasets, compute summary statistics in `pandas`, create clear visualizations in `matplotlib`, and organize a reproducible GitHub repository.
+
+## Notebook
+* [Open the Jupyter notebook](notebook/期末報告.ipynb)
+
+## My Colab Notebook
 The submitted notebook is available here:
+* [Open My Colab Notebook](https://colab.research.google.com/drive/1CYgExa-WWL0igpmkZJr3u7exEyar-edt?usp=sharing)
 
-Open My Colab Notebook
+*(Note: Ensure Google Drive sharing is set to **Anyone with the link → Viewer**.)*
 
-(Note: Ensure Google Drive sharing is set to Anyone with the link → Viewer.)
-
-Project Demonstration Video
-video/project_demo.mp4 — Screen recording walking through the GitHub README, running the Colab notebook, explaining both figures, and explaining the code blocks.
+## Project Demonstration Video
+* `video/project_demo.mp4` — Screen recording walking through the GitHub README, running the Colab notebook, explaining both figures, and explaining the code blocks.
