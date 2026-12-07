@@ -79,6 +79,7 @@ astrometric = earth.at(t).observe(eph[body_key])
 lat, lon, distance = astrometric.ecliptic_latlon()
 ```
 Using `skyfield`, this observes each planet from Earth at the user-entered UTC date `t` and extracts its geocentric ecliptic longitude (`lon.degrees % 360`) to plot on a polar chart.
+![2040 Five-Planet Alignment: Planetary Ecliptic Longitude Distribution](star_chart_20400909.png)
 
 ---
 
