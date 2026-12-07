@@ -1,11 +1,11 @@
 # 從古典神話到現代觀星的星空圖鑑 (From Classical Mythology to Modern Stargazing)
 
 ## About Me
-I am a freshman learning how Python (`pandas` and `matplotlib`) can be used to explore astronomical datasets, connecting my high school independent study on classical constellation mythology and night-sky photography with quantitative data analysis.
+I am a freshman learning how Python (`pandas`, `matplotlib`, and `skyfield`) can be used to explore astronomical datasets, connecting my high school independent study on classical constellation mythology and night-sky photography with quantitative data analysis.
 
 ## My Question
 1. **Mythology & Seasonal Stargazing:** How do Greco-Roman constellation myths (specifically the **Cassiopeia Family** in the autumn sky) correspond to modern observable star data such as apparent magnitude and distance?
-2. **Stargazing & Myth-Busting:** How can we combine star-chart data with real-world observation to identify constellations under light pollution and debunk common astronomical rumors like the **"Seven-Planet Alignment (七星連珠)"**?
+2. **Stargazing & Myth-Busting:** How can we combine star-chart data and ephemeris calculations with real-world observation to identify constellations under light pollution and debunk common astronomical rumors like the **"Seven-Planet Alignment (七星連珠)"**?
 
 ---
 
@@ -20,7 +20,7 @@ In Greek mythology, the autumn constellations form an interconnected royal drama
 ---
 
 ## My Datasets
-Two practice datasets created in `data/` for learning Python data analysis:
+Two practice datasets created in `data/` for learning Python data analysis, plus dynamic ephemeris calculations via `skyfield`:
 1. **`data/cassiopeia_family.csv`**: Contains the 6 constellations of the Cassiopeia family, their mythological roles, brightest stars, apparent magnitudes, distances (light-years), and peak viewing months.
 2. **`data/planetary_alignment_20250228.csv`**: Contains the ecliptic longitudes, apparent magnitudes, and naked-eye visibility of the 7 planets on the night of February 28, 2025.
 
@@ -28,6 +28,7 @@ Two practice datasets created in `data/` for learning Python data analysis:
 * Python 3
 * `pandas`
 * `matplotlib`
+* `skyfield` (JPL `de421.bsp` ephemeris for computing planetary positions on any given date)
 
 ---
 
@@ -44,6 +45,9 @@ In this dataset, the brightest stars of the Cassiopeia family have an average ap
 Viral social media posts claimed a rare "Seven-Planet Alignment (七星連珠)" would appear on February 28, 2025. However, astronomical data proves otherwise:
 * **Wide Angular Span (~108°):** From Saturn (354°) in the west to Mars (102°) in the east, the planets span nearly **108°** (close to 120°) across the sky—far wider than the traditional definition of a planetary conjunction (within 30°).
 * **Naked-Eye Visibility:** Uranus (mag 5.8) and Neptune (mag 7.8) are too faint to see without a telescope, leaving only five planets visible to the naked eye across a wide arc.
+
+### Interactive Extension: Query Any Date's Solar System Ecliptic Positions
+Using `skyfield` and JPL's `de421.bsp` ephemeris in the Colab notebook, users can enter any date (e.g., `2008-06-23`, `2025-02-28`, or `2040-09-09`) to automatically compute the geocentric ecliptic longitudes of all seven major planets, calculate their minimum angular span, and generate a polar star-chart distribution plot.
 
 ---
 
@@ -69,13 +73,20 @@ plt.gca().invert_yaxis()
 ```
 This plots stellar distance on the x-axis against apparent magnitude on the y-axis, and inverts the y-axis so brighter stars (lower magnitude numbers) appear higher on the chart.
 
+### 4. Compute planetary ecliptic longitude for any input date
+```python
+astrometric = earth.at(t).observe(eph[body_key])
+lat, lon, distance = astrometric.ecliptic_latlon()
+```
+Using `skyfield`, this observes each planet from Earth at the user-entered UTC date `t` and extracts its geocentric ecliptic longitude (`lon.degrees % 360`) to plot on a polar chart.
+
 ---
 
 ## How I Used GenAI
-I used GenAI to help structure my high school independent study notes into clean CSV datasets, troubleshoot why `matplotlib` displayed missing-glyph warnings for Chinese characters, and verify how to invert the y-axis for astronomical magnitude plots. I reviewed and ran every block of code myself to make sure I can explain its logic clearly.
+I used GenAI to help structure my high school independent study notes into clean CSV datasets, troubleshoot why `matplotlib` displayed missing-glyph warnings for Chinese characters, verify how to invert the y-axis for astronomical magnitude plots, and build an interactive `skyfield` ephemeris query cell for arbitrary dates. I reviewed and ran every block of code myself to make sure I can explain its logic clearly.
 
 ## What I Learned
-I learned how to translate qualitative astronomical observations and classical mythology into structured CSV datasets, compute summary statistics in `pandas`, create clear visualizations in `matplotlib`, and organize a reproducible GitHub repository.
+I learned how to translate qualitative astronomical observations and classical mythology into structured CSV datasets, compute summary statistics in `pandas`, create clear visualizations in `matplotlib`, use `skyfield` ephemeris data to query planetary positions for any date, and organize a reproducible GitHub repository.
 
 ## Notebook
 * [Open the Jupyter notebook](notebook/期末報告.ipynb)
@@ -87,4 +98,4 @@ The submitted notebook is available here:
 *(Note: Ensure Google Drive sharing is set to **Anyone with the link → Viewer**.)*
 
 ## Project Demonstration Video
-* `video/project_demo.mp4` — Screen recording walking through the GitHub README, running the Colab notebook, explaining both figures, and explaining the code blocks.
+* `video/project_demo.mp4` — Screen recording walking through the GitHub README, running the Colab notebook (including testing the custom date planetary calculator), explaining both figures, and explaining the code blocks.
